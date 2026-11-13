@@ -1943,9 +1943,26 @@ Top Commit: {top_commit}"""
         self.env["HOME"] = self.project_dir
 
     def set_ssl_cert(self):
-        fn = self.project_dir + self.BINTOOLS_SSL_CERT
-        dn = self.project_dir + self.BINTOOLS_SSL_DIR
-        if os.path.exists(fn) and os.path.exists(dn):
+        fn = ""
+        dn = ""
+
+        #fedora like distro
+        if os.path.exists("/etc/pki/tls/certs") and os.path.exists("/etc/pki/tls/certs/ca-bundle.crt"):
+            fn = "/etc/pki/tls/certs/ca-bundle.crt"
+            dn = "/etc/pki/tls/certs"
+        #debian like distro
+        elif os.path.exists("/etc/ssl/certs") and os.path.exists("/etc/ssl/certs/ca-certificates.crt"):
+            fn = "/etc/ssl/certs/ca-certificates.crt"
+            dn = "/etc/ssl/certs"
+        #opensuse
+        elif os.path.exists("/etc/ssl/certs") and os.path.exists("/etc/ssl/ca-bundle.pem"):
+            fn = "/etc/ssl/ca-bundle.pem"
+            dn = "/etc/ssl/certs"
+        elif os.path.exists(self.project_dir + self.BINTOOLS_SSL_CERT) and os.path.exists(self.project_dir + self.BINTOOLS_SSL_DIR):
+            fn = self.project_dir + self.BINTOOLS_SSL_CERT
+            dn = self.project_dir + self.BINTOOLS_SSL_DIR
+
+        if fn != "" and dn != "":
             self.env["GIT_SSL_CAINFO"] = fn
             self.env["CURL_CA_BUNDLE"] = fn
             self.env["SSL_CERT_FILE"] = fn
