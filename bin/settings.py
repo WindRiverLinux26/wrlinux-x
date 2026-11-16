@@ -64,6 +64,8 @@ WR_SUPPORTED_MACHINES = {
     # Silicon BSPs
     "altera-agilex3",
     "altera-agilex5",
+    "amd-versal2",
+    "amd-zynq",
     "amd-zynqmp",
     "bcm-2xxx-rpi4",
     "bcm-2xxx-rpi5",
