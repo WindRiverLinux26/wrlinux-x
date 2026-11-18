@@ -62,6 +62,8 @@ DEFAULT_LAYER_COMPAT_TAG = "wrl"
 # Used by the default --list-machines output.
 WR_SUPPORTED_MACHINES = {
     # Silicon BSPs
+    "altera-agilex3",
+    "altera-agilex5",
     "amd-zynqmp",
     "bcm-2xxx-rpi4",
     "bcm-2xxx-rpi5",
