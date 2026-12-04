@@ -68,6 +68,8 @@ WR_SUPPORTED_MACHINES = {
     "bcm-2xxx-rpi4",
     "bcm-2xxx-rpi5",
     "intel-x86-64",
+    "marvell-cn10xxx",
+    "marvell-cn96xx",
     "nvidia-orin-agx",
     "nvidia-orin-nano",
     "nvidia-thor-agx",
