@@ -855,6 +855,7 @@ class Layer_Index():
             table.set_cols_dtype(['t', 't', 't'])
             table.set_max_width(100)
 
+            rows = []
             branchid = self.getBranchId(lindex, self.getIndexBranch(default=base_branch, lindex=lindex))
             if branchid:
                 # there are more layerBranches then objects (usually)...
@@ -872,7 +873,10 @@ class Layer_Index():
                                 if object == 'machines' and compat != 'all':
                                     if self.get_machine_support(name) != 'Wind River':
                                         continue
-                                table.add_row([name, description, lname])
+                                rows.append([name, description, lname])
+                display_rows = sorted(rows, key=lambda r: (0 if r[0].startswith('qemu') else 1, r[0])) if object == 'machines' else rows
+                for row in display_rows:
+                    table.add_row(row)
                 s = table.draw()
                 logger.plain(s)
             logger.plain ('')
